@@ -18,7 +18,7 @@ python -m app.ingest
 uvicorn app.main:app --reload --port 8000
 ```
 
-Open `http://127.0.0.1:8000/docs`. The first run creates `data/index.json`; the index and PDF stay local. `.env` is copied from the existing QuickRAG project and is excluded from Git.
+Before running, put your permitted copy of the PDF at `data/iso27001.pdf`; the PDF is excluded from Git, so each clone must provide its own copy. Open `http://127.0.0.1:8000/docs`. The first run creates `data/index.json`. `.env` is copied from the existing QuickRAG project and is excluded from Git.
 
 `GET /health` shows the loaded chunk count. `POST /query` accepts `{"query":"What is required for information security risk assessment?","top_k":4}` and returns a grounded answer with page excerpts.
 
